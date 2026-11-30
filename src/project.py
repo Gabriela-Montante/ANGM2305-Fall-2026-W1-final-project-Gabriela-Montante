@@ -17,7 +17,18 @@ class Snake():
 
 
 class Food():
-    
+    def __init__(self, pos=(0,0), size=15, life=1000):
+            self.body = [pos]
+            self.size = size
+            self.color = pygame.Color(255,0, 0)
+            self.age = 0 # in milliseconds
+            self.life = life # in milliseconds
+            self.dead = False
+
+    def draw(self, surface):
+            for segment in self.body:
+                pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
+
 
 
 def main():
@@ -30,13 +41,16 @@ def main():
     snake_size = 15
     snake = Snake(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
+    food = Food(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
+                        random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
         snake.draw(screen)
+        food.draw(screen)
         pygame.display.update()
-    if body[-1] == 
+    # if body[-1] == 
 
 
 if __name__ == "__main__":
