@@ -67,6 +67,7 @@ def main():
                     snake.movement("up")
                 if event.key == pygame.K_DOWN:
                     snake.movement("down")
+        screen.fill((0,0,0))
         snake.draw(screen)
         food.draw(screen)
         pygame.display.update()
