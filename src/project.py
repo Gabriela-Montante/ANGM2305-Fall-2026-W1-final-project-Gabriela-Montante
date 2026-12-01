@@ -18,13 +18,14 @@ class Snake():
 
     def movement(self, direction):
         if direction == "left":
-            self.body[0] = (self.body[0][0]-1, self.body[0][1])
+            self.body[0] = (self.body[0][0]-15, self.body[0][1])
         elif direction == "right":
-            self.body[0] = (self.body[0][0]+1, self.body[0][1])
+            self.body[0] = (self.body[0][0]+15, self.body[0][1])
         elif direction == "up":
-            self.body[0] = (self.body[0][0], self.body[0][1]-1)
+            self.body[0] = (self.body[0][0], self.body[0][1]-15)
         elif direction == "down":
-            self.body[0] = (self.body[0][0], self.body[0][1]+1)
+            self.body[0] = (self.body[0][0], self.body[0][1]+15)
+            
 
 
 class Food():
@@ -59,14 +60,13 @@ def main():
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT:
-                    snake.movement()
+                    snake.movement("left")
                 if event.key == pygame.K_RIGHT:
-                    snake.movement()
+                    snake.movement("right")
                 if event.key == pygame.K_UP:
-                    snake.movement()
+                    snake.movement("up")
                 if event.key == pygame.K_DOWN:
-                    snake.movement()
-                        
+                    snake.movement("down")
         snake.draw(screen)
         food.draw(screen)
         pygame.display.update()
