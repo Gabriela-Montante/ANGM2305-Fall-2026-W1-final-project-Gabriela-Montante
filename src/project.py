@@ -3,7 +3,7 @@ import pygame
 
 
 class Snake():
-    def __init__(self, pos=(0,0), size=15, life=1000):
+    def __init__(self, pos=(0,0), size=20, life=1000):
         self.body = [pos]
         self.size = size
         self.color = pygame.Color(0,255, 0)
@@ -35,7 +35,7 @@ class Snake():
 
 
 class Food():
-    def __init__(self, pos=(0,0), size=15, life=1000):
+    def __init__(self, pos=(0,0), size=20, life=1000):
             self.body = [pos]
             self.size = size
             self.color = pygame.Color(255,0, 0)
@@ -50,7 +50,7 @@ class Food():
 
 def main():
     pygame.init()
-    resolution = (510, 510)
+    resolution = (500, 500)
     screen = pygame.display.set_mode(resolution)
     info = pygame.display.Info()
     # full_screen = pygame.display.set_mode((info.current_w, info.current_h), pygame.FULLSCREEN)
