@@ -75,6 +75,7 @@ def main():
                     direction = "up"
                 if event.key == pygame.K_DOWN:
                     direction = "down"
+        clock.tick(10)
         snake.movement(direction)
         if snake.body[0][0] < 0 or snake.body[0][0] >= 496:
             snake.dead = True
