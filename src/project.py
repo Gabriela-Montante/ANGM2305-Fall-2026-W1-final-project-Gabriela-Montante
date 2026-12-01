@@ -18,13 +18,19 @@ class Snake():
 
     def movement(self, direction):
         if direction == "left":
-            self.body[0] = (self.body[0][0]-15, self.body[0][1])
+            self.body.insert(0, (self.body[0][0]-15, self.body[0][1]))
+            self.body.pop()
         elif direction == "right":
-            self.body[0] = (self.body[0][0]+15, self.body[0][1])
+            self.body.insert(0, (self.body[0][0]+15, self.body[0][1]))
+            self.body.pop()
         elif direction == "up":
-            self.body[0] = (self.body[0][0], self.body[0][1]-15)
+            self.body.insert(0, (self.body[0][0], self.body[0][1]-15))
+            self.body.pop()
         elif direction == "down":
-            self.body[0] = (self.body[0][0], self.body[0][1]+15)
+            self.body.insert(0, (self.body[0][0], self.body[0][1]+15))
+            self.body.pop()
+
+
             
 
 
