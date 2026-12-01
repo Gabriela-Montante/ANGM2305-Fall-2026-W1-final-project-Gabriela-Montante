@@ -26,8 +26,6 @@ class Snake():
         elif direction == "down":
             self.body[0] = (self.body[0][0], self.body[0][1]+1)
 
-       print(self.body[0])
-
 
 class Food():
     def __init__(self, pos=(0,0), size=15, life=1000):
