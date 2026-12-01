@@ -17,9 +17,15 @@ class Snake():
             pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
 
     def movement(self, direction):
-       if direction == "left":
-        self.body[0] = (self.body[0][0]-1, self.body[0][1])
-        
+        if direction == "left":
+            self.body[0] = (self.body[0][0]-1, self.body[0][1])
+        elif direction == "right":
+            self.body[0] = (self.body[0][0]+1, self.body[0][1])
+        elif direction == "up":
+            self.body[0] = (self.body[0][0], self.body[0][1]-1)
+        elif direction == "down":
+            self.body[0] = (self.body[0][0], self.body[0][1]+1)
+
        print(self.body[0])
 
 
