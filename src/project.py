@@ -73,10 +73,10 @@ def main():
                     snake.movement("up")
                 if event.key == pygame.K_DOWN:
                     snake.movement("down")
-        if snake.body[0][0] < 0 or snake.body[0][0] >= 495:
+        if snake.body[0][0] < 0 or snake.body[0][0] >= 496:
             snake.dead = True
             running = False
-        if snake.body[0][1] < 0 or snake.body[0][1] >= 495:
+        if snake.body[0][1] < 0 or snake.body[0][1] >= 496:
             snake.dead = True
             running = False
         screen.fill((0,0,0))
