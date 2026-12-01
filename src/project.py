@@ -18,8 +18,8 @@ class Snake():
 
     def movement(self):
        # self.body = [(pos, 0 + size)]
-       self.body[0][1]+1
-       self.body[0] = (self.body[0][0], self.body[0][1]+1)
+       self.body[0][0] - 1
+       self.body[0] = (self.body[0][0]-1, self.body[0][1])
        print(self.body[0])
         # for key in keys:
               #if keys[pygame.K_UP]:
@@ -58,8 +58,14 @@ def main():
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT:
-                       
-        snake.movement()
+                    snake.movement()
+                if event.key == pygame.K_RIGHT:
+                    snake.movement()
+                if event.key == pygame.K_UP:
+                    snake.movement()
+                if event.key == pygame.K_DOWN:
+                    snake.movement()
+                        
         snake.draw(screen)
         food.draw(screen)
         pygame.display.update()
