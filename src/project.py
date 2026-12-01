@@ -77,10 +77,10 @@ def main():
                     direction = "down"
         clock.tick(10)
         snake.movement(direction)
-        if snake.body[0][0] < 0 or snake.body[0][0] >= 496:
+        if snake.body[0][0] < 0 or snake.body[0][0] >= 481:
             snake.dead = True
             running = False
-        if snake.body[0][1] < 0 or snake.body[0][1] >= 496:
+        if snake.body[0][1] < 0 or snake.body[0][1] >= 481:
             snake.dead = True
             running = False
         screen.fill((0,0,0))
