@@ -60,7 +60,7 @@ def main():
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
     food = Food(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
-    pygame.Clock()
+    clock = pygame.time.Clock()
     direction = ""
     while running:
         for event in pygame.event.get():
