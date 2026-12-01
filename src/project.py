@@ -10,7 +10,7 @@ class Snake():
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
         self.dead = False
-        self.speed = size
+        self.speed = 15
 
     def draw(self, surface):
         for segment in self.body:
@@ -60,19 +60,22 @@ def main():
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
     food = Food(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
+    pygame.Clock()
+    direction = ""
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT:
-                    snake.movement("left")
+                    direction = "left"
                 if event.key == pygame.K_RIGHT:
-                    snake.movement("right")
+                    direction = "right"
                 if event.key == pygame.K_UP:
-                    snake.movement("up")
+                    direction = "up"
                 if event.key == pygame.K_DOWN:
-                    snake.movement("down")
+                    direction = "down"
+        snake.movement(direction)
         if snake.body[0][0] < 0 or snake.body[0][0] >= 496:
             snake.dead = True
             running = False
