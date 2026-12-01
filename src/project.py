@@ -67,11 +67,16 @@ def main():
                     snake.movement("up")
                 if event.key == pygame.K_DOWN:
                     snake.movement("down")
+        if snake.body[0][0] < 0:
+            snake.dead = True
+            running = False
         screen.fill((0,0,0))
         snake.draw(screen)
         food.draw(screen)
+        if snake.body[0] == snake.body[0][0] < 0:
+            snake.dead = True
+        snake.body[0][1] 
         pygame.display.update()
-    # if body[-1] == food
 
 
 if __name__ == "__main__":
