@@ -10,7 +10,7 @@ class Snake():
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
         self.dead = False
-        self.speed = 15
+        self.speed = 20
 
     def draw(self, surface):
         for segment in self.body:
