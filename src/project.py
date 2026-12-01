@@ -10,11 +10,21 @@ class Snake():
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
         self.dead = False
+        self.speed = size
 
     def draw(self, surface):
         for segment in self.body:
             pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
 
+    def movement(self):
+       # self.body = [(pos, 0 + size)]
+       self.body[0][1]+1
+       self.body[0] = (self.body[0][0], self.body[0][1]+1)
+       print(self.body[0])
+        # for key in keys:
+              #if keys[pygame.K_UP]:
+                  # if speed == size: 
+                #        continue
 
 class Food():
     def __init__(self, pos=(0,0), size=15, life=1000):
@@ -24,12 +34,11 @@ class Food():
             self.age = 0 # in milliseconds
             self.life = life # in milliseconds
             self.dead = False
+        
 
     def draw(self, surface):
             for segment in self.body:
                 pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
-
-
 
 def main():
     pygame.init()
@@ -47,10 +56,14 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_LEFT:
+                       
+        snake.movement()
         snake.draw(screen)
         food.draw(screen)
         pygame.display.update()
-    # if body[-1] == 
+    # if body[-1] == food
 
 
 if __name__ == "__main__":
