@@ -17,14 +17,9 @@ class Snake():
             pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
 
     def movement(self):
-       # self.body = [(pos, 0 + size)]
-       self.body[0][0] - 1
        self.body[0] = (self.body[0][0]-1, self.body[0][1])
        print(self.body[0])
-        # for key in keys:
-              #if keys[pygame.K_UP]:
-                  # if speed == size: 
-                #        continue
+
 
 class Food():
     def __init__(self, pos=(0,0), size=15, life=1000):
