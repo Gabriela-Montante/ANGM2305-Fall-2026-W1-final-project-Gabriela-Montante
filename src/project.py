@@ -44,7 +44,7 @@ class Food():
 
 def main():
     pygame.init()
-    resolution = (500, 500)
+    resolution = (510, 510)
     screen = pygame.display.set_mode(resolution)
     info = pygame.display.Info()
     # full_screen = pygame.display.set_mode((info.current_w, info.current_h), pygame.FULLSCREEN)
