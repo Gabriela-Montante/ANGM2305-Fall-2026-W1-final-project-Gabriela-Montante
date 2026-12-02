@@ -16,24 +16,27 @@ class Snake():
         for segment in self.body:
             pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
 
-    def movement(self, direction):
+    def movement(self, direction, food):
         if direction == "left":
-            self.body.insert(0, (self.body[0][0]-15, self.body[0][1]))
-            self.body.pop()
+            self.body.insert(0, (self.body[0][0]-20, self.body[0][1]))
+            if self.body[0] == food.body[0]:
+                pass
+            else: self.body.pop()
         elif direction == "right":
-            self.body.insert(0, (self.body[0][0]+15, self.body[0][1]))
-            self.body.pop()
+            self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))
+            if self.body[0] == food.body[0]:
+                pass
+            else: self.body.pop()       
         elif direction == "up":
-            self.body.insert(0, (self.body[0][0], self.body[0][1]-15))
-            self.body.pop()
+            self.body.insert(0, (self.body[0][0], self.body[0][1]-20))
+            if self.body[0] == food.body[0]:
+                pass
+            else: self.body.pop()
         elif direction == "down":
-            self.body.insert(0, (self.body[0][0], self.body[0][1]+15))
-            self.body.pop()
-
-
-            
-
-
+            self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
+            if self.body[0] == food.body[0]:
+                pass
+            else: self.body.pop()
 class Food():
     def __init__(self, pos=(0,0), size=20, life=1000):
             self.body = [pos]
@@ -53,9 +56,8 @@ def main():
     resolution = (500, 500)
     screen = pygame.display.set_mode(resolution)
     info = pygame.display.Info()
-    # full_screen = pygame.display.set_mode((info.current_w, info.current_h), pygame.FULLSCREEN)
     running = True
-    snake_size = 15
+    snake_size = 20
     snake = Snake(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
     food = Food(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
@@ -76,7 +78,7 @@ def main():
                 if event.key == pygame.K_DOWN:
                     direction = "down"
         clock.tick(10)
-        snake.movement(direction)
+        snake.movement(direction, food)
         if snake.body[0][0] < 0 or snake.body[0][0] >= 481:
             snake.dead = True
             running = False
