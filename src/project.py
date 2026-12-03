@@ -1,7 +1,6 @@
 import random
 import pygame
 
-
 class Snake():
     def __init__(self, pos=(0,0), size=20, life=1000):
         self.body = [pos]
@@ -46,10 +45,12 @@ class Food():
             self.life = life # in milliseconds
             self.dead = False
         
-
     def draw(self, surface):
             for segment in self.body:
                 pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
+
+    def respawn
+
 
 def main():
     pygame.init()
