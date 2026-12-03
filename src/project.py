@@ -49,8 +49,9 @@ class Food():
             for segment in self.body:
                 pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
 
-    def respawn
-
+    def respawn(self, resolution):
+        self.body = [(random.randint(0, (resolution[0] - self.size) // self.size) * self.size,
+                        random.randint(0, (resolution[1] - self.size) // self.size) * self.size)]
 
 def main():
     pygame.init()
