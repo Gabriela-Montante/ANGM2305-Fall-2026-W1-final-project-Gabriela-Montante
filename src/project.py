@@ -90,8 +90,10 @@ def main():
         screen.fill((0,0,0))
         snake.draw(screen)
         food.draw(screen)
-        if snake.body[0] == snake.body[0][0] < 0:
-            snake.dead = True
+       # if snake.body[0] == snake.body[0][0] < 0:
+          #  snake.dead = True
+        if snake.body[0] == food.body[0]:
+            food.respawn(resolution)
         snake.body[0][1] 
         pygame.display.update()
 
