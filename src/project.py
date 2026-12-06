@@ -16,30 +16,27 @@ class Snake():
        
 
     def draw(self, surface):
+        rotated = pygame.transform.rotate(self.choices, self.direction)
+        if self.direction == "up":
+            pygame.transform.rotate(self.choices, rotated)
+        elif 
         for segment in self.body:
-            surface.blit(source=self.choices, dest=segment)
+            surface.blit(source=rotated, dest=segment)
+
 
     def movement(self, direction, food):
+        self.direction = direction
         if direction == "left":
             self.body.insert(0, (self.body[0][0]-20, self.body[0][1]))
-            if self.body[0] == food.body[0]:
-                pass
-            else: self.body.pop()
         elif direction == "right":
-            self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))
-            if self.body[0] == food.body[0]:
-                pass
-            else: self.body.pop()       
+            self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))      
         elif direction == "up":
             self.body.insert(0, (self.body[0][0], self.body[0][1]-20))
-            if self.body[0] == food.body[0]:
-                pass
-            else: self.body.pop()
         elif direction == "down":
             self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
-            if self.body[0] == food.body[0]:
-                pass
-            else: self.body.pop()
+        if self.body[0] == food.body[0]:
+            pass
+        else: self.body.pop()
 class Food():
     def __init__(self, pos=(0,0), size=20, life=1000):
             self.body = [pos]
