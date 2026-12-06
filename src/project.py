@@ -68,7 +68,7 @@ def main():
     print(choice)
     running = True
     snake_size = 20
-    snake = Snake(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
+    creatures = Snake(choice, pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
     food = Food(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
                         random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
@@ -88,23 +88,23 @@ def main():
                 if event.key == pygame.K_DOWN:
                     direction = "down"
         clock.tick(10)
-        snake.movement(direction, food)
-        if snake.body[0][0] < 0 or snake.body[0][0] >= 481:
-            snake.dead = True
+        creatures.movement(direction, food)
+        if creatures.body[0][0] < 0 or creatures.body[0][0] >= 481:
+            creatures.dead = True
             running = False
-        if snake.body[0][1] < 0 or snake.body[0][1] >= 481:
-            snake.dead = True
+        if creatures.body[0][1] < 0 or creatures.body[0][1] >= 481:
+            creatures.dead = True
             running = False
-        for segment in snake.body[1:]:
-                if snake.body[0] == segment:
-                    snake.dead = True
+        for segment in creatures.body[1:]:
+                if creatures.body[0] == segment:
+                    creatures.dead = True
                     running = False
         screen.fill((0,0,0))
-        snake.draw(screen)
+        creatures.draw(screen)
         food.draw(screen)
-        if snake.body[0] == food.body[0]:
+        if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
-        snake.body[0][1] 
+        creatures.body[0][1] 
         pygame.display.update()
 
 
