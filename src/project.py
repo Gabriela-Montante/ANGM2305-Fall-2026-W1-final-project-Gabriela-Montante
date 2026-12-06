@@ -18,8 +18,13 @@ class Snake():
     def draw(self, surface):
         rotated = pygame.transform.rotate(self.choices, self.direction)
         if self.direction == "up":
-            pygame.transform.rotate(self.choices, rotated)
-        elif 
+            rotated = pygame.transform.rotate(self.choices, 90)
+        elif self.direction == "right":
+            rotated = pygame.transform.rotate(self.choices, 180)
+        elif self.direction == "down":
+            rotated = pygame.transform.rotate(self.choices, 270)
+        elif self.direction == "left":
+            rotated = pygame.transform.rotate(self.choices, 360) 
         for segment in self.body:
             surface.blit(source=rotated, dest=segment)
 
