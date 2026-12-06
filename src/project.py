@@ -2,7 +2,7 @@ import random
 import pygame
 
 class Snake():
-    def __init__(self, pos=(0,0), size=20, life=1000):
+    def __init__(self, choices, pos=(0,0), size=20, life=1000):
         self.body = [pos]
         self.size = size
         self.color = pygame.Color(0,255, 0)
@@ -11,11 +11,13 @@ class Snake():
         self.dead = False
         self.speed = 20
         creatures = {"snake":pygame.image.load("Snake.png"), "eel":pygame.image.load("Eel.png"),
-        "worm":pygame.image.load("Worm.png")}
+                    "worm":pygame.image.load("Worm.png")}
+        self.choices = creatures[choices]
+       
 
     def draw(self, surface):
         for segment in self.body:
-            pygame.draw.rect(surface, self.color, (segment[0], segment[1], self.size, self.size))
+            surface.blit(source=self.choices, dest=segment)
 
     def movement(self, direction, food):
         if direction == "left":
@@ -61,9 +63,9 @@ def main():
     screen = pygame.display.set_mode(resolution)
     info = pygame.display.Info()
     print("Creatures:\nSnake\nEel\nWorm")
-    choices = input("Choose Your Creature! ").lower()
-    creatures[choices]
-    print(choices)
+    choice = input("Choose Your Creature! ").lower()
+    creature = Snake(choices=choice)
+    print(choice)
     running = True
     snake_size = 20
     snake = Snake(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
