@@ -33,15 +33,21 @@ class Snake():
         self.direction = direction
         if direction == "left":
             self.body.insert(0, (self.body[0][0]-20, self.body[0][1]))
+            print(self.body)
         elif direction == "right":
-            self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))      
+            self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))
+            print(self.body)      
         elif direction == "up":
-            self.body.insert(0, (self.body[0][0], self.body[0][1]-20))
+            self.body.insert(0, (self.body[0][0], self.body[0][1]-20))            
+            print(self.body)
         elif direction == "down":
             self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
+            print(self.body)
         if self.body[0] == food.body[0]:
             pass
-        else: self.body.pop()
+        if not self.body[0] == food.body[0]:
+            self.body.pop()
+        print(self.body)
 class Food():
     def __init__(self, pos=(0,0), size=20, life=1000):
             self.body = [pos]
@@ -91,6 +97,7 @@ def main():
                     direction = "down"
         clock.tick(10)
         creatures.movement(direction, food)
+        print(creatures.body)
         if creatures.body[0][0] < 0 or creatures.body[0][0] >= 481:
             creatures.dead = True
             running = False
