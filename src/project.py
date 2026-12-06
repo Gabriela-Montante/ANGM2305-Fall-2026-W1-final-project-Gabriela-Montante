@@ -6,10 +6,12 @@ class Snake():
         self.body = [pos]
         self.size = size
         self.color = pygame.Color(0,255, 0)
-        self.age = 0 # in milliseconds
-        self.life = life # in milliseconds
+        self.age = 0
+        self.life = life 
         self.dead = False
         self.speed = 20
+        creatures = {"snake":pygame.image.load("Snake.png"), "eel":pygame.image.load("Eel.png"),
+        "worm":pygame.image.load("Worm.png")}
 
     def draw(self, surface):
         for segment in self.body:
@@ -41,8 +43,8 @@ class Food():
             self.body = [pos]
             self.size = size
             self.color = pygame.Color(255,0, 0)
-            self.age = 0 # in milliseconds
-            self.life = life # in milliseconds
+            self.age = 0 
+            self.life = life 
             self.dead = False
         
     def draw(self, surface):
@@ -58,6 +60,10 @@ def main():
     resolution = (500, 500)
     screen = pygame.display.set_mode(resolution)
     info = pygame.display.Info()
+    print("Creatures:\nSnake\nEel\nWorm")
+    choices = input("Choose Your Creature! ").lower()
+    creatures[choices]
+    print(choices)
     running = True
     snake_size = 20
     snake = Snake(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
@@ -87,11 +93,13 @@ def main():
         if snake.body[0][1] < 0 or snake.body[0][1] >= 481:
             snake.dead = True
             running = False
+        for segment in snake.body[1:]:
+                if snake.body[0] == segment:
+                    snake.dead = True
+                    running = False
         screen.fill((0,0,0))
         snake.draw(screen)
         food.draw(screen)
-       # if snake.body[0] == snake.body[0][0] < 0:
-          #  snake.dead = True
         if snake.body[0] == food.body[0]:
             food.respawn(resolution)
         snake.body[0][1] 
