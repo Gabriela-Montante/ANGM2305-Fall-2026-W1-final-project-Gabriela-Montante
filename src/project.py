@@ -10,8 +10,8 @@ class Snake():
         self.life = life 
         self.dead = False
         self.speed = 20
-        creatures = {"snake":pygame.image.load("Snake.png"), "eel":pygame.image.load("Eel.png"),
-                    "worm":pygame.image.load("Worm.png")}
+        creatures = {"snake":pygame.image.load("assets/Snake.png"), "eel":pygame.image.load("assets/Eel.png"),
+                    "worm":pygame.image.load("assets/Worm.png")}
         self.choices = creatures[choices]
        
 
