@@ -63,6 +63,8 @@ def main():
     pygame.init()
     resolution = (500, 500)
     screen = pygame.display.set_mode(resolution)
+    score_font = pygame.font.SysFont("Comic Sans MS", 20)
+    score = 0
     info = pygame.display.Info()
     print("Creatures:\nSnake\nEel\nWorm")
     choice = input("Choose Your Creature! ").lower()
@@ -110,7 +112,6 @@ def main():
         food.draw(screen)
         if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
-        # creatures.body[0][1] 
         pygame.display.update()
 
 
