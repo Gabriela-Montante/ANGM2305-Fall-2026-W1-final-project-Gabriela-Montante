@@ -66,18 +66,17 @@ def main():
     info = pygame.display.Info()
     print("Creatures:\nSnake\nEel\nWorm")
     choice = input("Choose Your Creature! ").lower()
-    creature = Creature(choices=choice)
     print(choice)
     running = True
     foods = []
-    colors = {"worm": (0,255,0), "snake": (128,128,128), "eel": (255,165,0)}
+    colors = {"worm": (80,167,71), "snake": (128,128,128), "eel": (255,165,0)}
     creature_size = 20
     creatures = Creature(choice, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
-    for color in colors:
-        food = Food(color, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
+    assigned_color = colors[choice]
+    food = Food(assigned_color, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
-        foods.append(food)
+    foods.append(food)
     clock = pygame.time.Clock()
     direction = ""
     while running:
@@ -107,13 +106,11 @@ def main():
                     running = False
         screen.fill((0,0,0))
         creatures.draw(screen)
-        assigned_color = colors[choice]
-        for food in foods:
-            food.color = assigned_color
-            food.draw(screen)
+        foods[0].color = assigned_color
+        food.draw(screen)
         if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
-        creatures.body[0][1] 
+        # creatures.body[0][1] 
         pygame.display.update()
 
 
