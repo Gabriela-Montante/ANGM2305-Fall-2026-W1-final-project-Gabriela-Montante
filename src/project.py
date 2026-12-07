@@ -70,7 +70,7 @@ def main():
     print(choice)
     running = True
     foods = []
-    colors = [(0,255,0), (128,128,128), (255,165,0)]
+    colors = {"worm": (0,255,0), "snake": (128,128,128), "eel": (255,165,0)}
     creature_size = 20
     creatures = Creature(choice, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
@@ -107,7 +107,9 @@ def main():
                     running = False
         screen.fill((0,0,0))
         creatures.draw(screen)
+        assigned_color = colors[choice]
         for food in foods:
+            food.color = assigned_color
             food.draw(screen)
         if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
