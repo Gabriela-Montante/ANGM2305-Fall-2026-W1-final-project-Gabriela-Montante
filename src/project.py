@@ -16,7 +16,7 @@ class Snake():
        
 
     def draw(self, surface):
-        rotated = pygame.transform.rotate(self.choices, self.direction)
+        rotated = self.choices
         if self.direction == "up":
             rotated = pygame.transform.rotate(self.choices, 90)
         elif self.direction == "right":
@@ -31,16 +31,18 @@ class Snake():
 
     def movement(self, direction, food):
         self.direction = direction
-        if direction == "left":
-            self.body.insert(0, (self.body[0][0]-20, self.body[0][1]))
-        elif direction == "right":
-            self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))
-        elif direction == "up":
-            self.body.insert(0, (self.body[0][0], self.body[0][1]-20))            
-        elif direction == "down":
-            self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
-        if not self.body[0] == food.body[0]:
-            self.body.pop()
+        if direction != "":
+            if direction == "left":
+                self.body.insert(0, (self.body[0][0]-20, self.body[0][1]))
+            elif direction == "right":
+                self.body.insert(0, (self.body[0][0]+20, self.body[0][1]))
+            elif direction == "up":
+                self.body.insert(0, (self.body[0][0], self.body[0][1]-20))            
+            elif direction == "down":
+                self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
+            if not self.body[0] == food.body[0]:
+                print(self.body)
+                self.body.pop()
 class Food():
     def __init__(self, pos=(0,0), size=20, life=1000):
             self.body = [pos]
