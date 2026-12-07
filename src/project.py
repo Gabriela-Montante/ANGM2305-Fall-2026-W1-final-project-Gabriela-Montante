@@ -1,7 +1,7 @@
 import random
 import pygame
 
-class Snake():
+class Creature():
     def __init__(self, choices, pos=(0,0), size=20, life=1000):
         self.body = [pos]
         self.size = size
@@ -66,11 +66,11 @@ def main():
     info = pygame.display.Info()
     print("Creatures:\nSnake\nEel\nWorm")
     choice = input("Choose Your Creature! ").lower()
-    creature = Snake(choices=choice)
+    creature = Creature(choices=choice)
     print(choice)
     running = True
     creature_size = 20
-    creatures = Snake(choice, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
+    creatures = Creature(choice, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
     food = Food(pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
