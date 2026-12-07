@@ -110,9 +110,13 @@ def main():
         creatures.draw(screen)
         foods[0].color = assigned_color
         food.draw(screen)
+        score_display = score_font.render("Score: "+str(score), antialias=True, color=(255,255,255))
+        screen.blit(score_display, (0,0))
         if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
+            score = score + 1
         pygame.display.update()
+        #pygame.time.wait(5000)
 
 
 if __name__ == "__main__":
