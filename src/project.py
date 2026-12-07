@@ -41,7 +41,6 @@ class Snake():
             elif direction == "down":
                 self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
             if not self.body[0] == food.body[0]:
-                print(self.body)
                 self.body.pop()
 class Food():
     def __init__(self, pos=(0,0), size=20, life=1000):
@@ -70,11 +69,11 @@ def main():
     creature = Snake(choices=choice)
     print(choice)
     running = True
-    snake_size = 20
-    creatures = Snake(choice, pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
-                        random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
-    food = Food(pos = (random.randint(0, (resolution[0] - snake_size) // snake_size) * snake_size,
-                        random.randint(0, (resolution[1] - snake_size) // snake_size) * snake_size))
+    creature_size = 20
+    creatures = Snake(choice, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
+                        random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
+    food = Food(pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
+                        random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
     clock = pygame.time.Clock()
     direction = ""
     while running:
@@ -92,7 +91,6 @@ def main():
                     direction = "down"
         clock.tick(10)
         creatures.movement(direction, food)
-        print(creatures.body)
         if creatures.body[0][0] < 0 or creatures.body[0][0] >= 481:
             creatures.dead = True
             running = False
