@@ -43,10 +43,10 @@ class Creature():
             if not self.body[0] == food.body[0]:
                 self.body.pop()
 class Food():
-    def __init__(self, pos=(0,0), size=20, life=1000):
+    def __init__(self, color, pos=(0,0), size=20, life=1000):
             self.body = [pos]
             self.size = size
-            self.color = pygame.Color(255,0, 0)
+            self.color = color
             self.age = 0 
             self.life = life 
             self.dead = False
@@ -69,11 +69,15 @@ def main():
     creature = Creature(choices=choice)
     print(choice)
     running = True
+    foods = []
+    colors = [(0,255,0), (128,128,128), (255,165,0)]
     creature_size = 20
     creatures = Creature(choice, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
-    food = Food(pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
+    for color in colors:
+        food = Food(color, pos = (random.randint(0, (resolution[0] - creature_size) // creature_size) * creature_size,
                         random.randint(0, (resolution[1] - creature_size) // creature_size) * creature_size))
+        foods.append(food)
     clock = pygame.time.Clock()
     direction = ""
     while running:
@@ -103,7 +107,8 @@ def main():
                     running = False
         screen.fill((0,0,0))
         creatures.draw(screen)
-        food.draw(screen)
+        for food in foods:
+            food.draw(screen)
         if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
         creatures.body[0][1] 
