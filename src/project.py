@@ -65,6 +65,10 @@ def main():
     screen = pygame.display.set_mode(resolution)
     score_font = pygame.font.SysFont("Comic Sans MS", 20)
     score = 0
+    score_display = score_font.render("Score: "+str(score), antialias=True, color=(255,255,255))
+    game_over_font = pygame.font.SysFont("Comic Sans MS", 50)
+    game_over_display = game_over_font.render("Game over!", antialias=True, color=(255,0,0))
+    game_over_pos = game_over_display.get_rect(center=(250,250))
     info = pygame.display.Info()
     print("Creatures:\nSnake\nEel\nWorm")
     choice = input("Choose Your Creature! ").lower()
@@ -110,8 +114,8 @@ def main():
         creatures.draw(screen)
         foods[0].color = assigned_color
         food.draw(screen)
-        score_display = score_font.render("Score: "+str(score), antialias=True, color=(255,255,255))
         screen.blit(score_display, (0,0))
+        screen.blit(game_over_display, game_over_pos )
         if creatures.body[0] == food.body[0]:
             food.respawn(resolution)
             score = score + 1
