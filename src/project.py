@@ -42,6 +42,8 @@ class Creature():
                 self.body.insert(0, (self.body[0][0], self.body[0][1]+20))
             if not self.body[0] == food.body[0]:
                 self.body.pop()
+
+
 class Food():
     def __init__(self, color, pos=(0,0), size=20, life=1000):
             self.body = [pos]
@@ -84,6 +86,7 @@ def draw(creatures, food, screen, score, score_font):
     food.draw(screen)
     score_display = score_font.render("Score: "+str(score), antialias=True, color=(255,255,255))
     screen.blit(score_display, (0,0))
+
    
 def main():
     pygame.init()
@@ -133,5 +136,6 @@ def main():
         pygame.display.update()
 
 
+ 
 if __name__ == "__main__":
     main()
