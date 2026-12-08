@@ -2,12 +2,9 @@ import random
 import pygame
 
 class Creature():
-    def __init__(self, choices, pos=(0,0), size=20, life=1000):
+    def __init__(self, choices, pos=(0,0), size=20):
         self.body = [pos]
         self.size = size
-        self.color = pygame.Color(0,255, 0)
-        self.age = 0
-        self.life = life 
         self.dead = False
         self.speed = 20
         creatures = {"snake":pygame.image.load("assets/Snake.png"), "eel":pygame.image.load("assets/Eel.png"),
@@ -45,12 +42,10 @@ class Creature():
 
 
 class Food():
-    def __init__(self, color, pos=(0,0), size=20, life=1000):
+    def __init__(self, color, pos=(0,0), size=20):
             self.body = [pos]
             self.size = size
             self.color = color
-            self.age = 0 
-            self.life = life 
             self.dead = False
         
     def draw(self, surface):
