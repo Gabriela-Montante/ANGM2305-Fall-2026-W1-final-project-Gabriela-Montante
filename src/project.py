@@ -67,16 +67,30 @@ def text_creation():
     game_over_pos = game_over_display.get_rect(center=(250,250))
     return score_font, game_over_pos, game_over_display
 
+def collision(creatures, direction, food):
+    if creatures.dead == False:
+        creatures.movement(direction, food)
+    if creatures.body[0][0] < 0 or creatures.body[0][0] >= 481:
+        creatures.dead = True
+    if creatures.body[0][1] < 0 or creatures.body[0][1] >= 481:
+        creatures.dead = True
+    for segment in creatures.body[1:]:
+        if creatures.body[0] == segment:
+            creatures.dead = True
 
+def draw(creatures, food, screen, score, score_font):
+    screen.fill((0,0,0))
+    creatures.draw(screen)
+    food.draw(screen)
+    score_display = score_font.render("Score: "+str(score), antialias=True, color=(255,255,255))
+    screen.blit(score_display, (0,0))
+   
 def main():
     pygame.init()
+    score_font, game_over_pos, game_over_display = text_creation()
     resolution = (500, 500)
     screen = pygame.display.set_mode(resolution)
-  #  score_font = pygame.font.SysFont("Comic Sans MS", 20)
     score = 0
-   # game_over_font = pygame.font.SysFont("Comic Sans MS", 50)
-  #  game_over_display = game_over_font.render("Game over!", antialias=True, color=(255,0,0))
-   # game_over_pos = game_over_display.get_rect(center=(250,250))
     print("Creatures:\nSnake\nEel\nWorm")
     choice = input("Choose Your Creature! ").lower()
     print(choice)
@@ -106,21 +120,9 @@ def main():
                 if event.key == pygame.K_DOWN:
                     direction = "down"
         clock.tick(10)
-        if creatures.dead == False:
-            creatures.movement(direction, food)
-        if creatures.body[0][0] < 0 or creatures.body[0][0] >= 481:
-            creatures.dead = True
-        if creatures.body[0][1] < 0 or creatures.body[0][1] >= 481:
-            creatures.dead = True
-        for segment in creatures.body[1:]:
-                if creatures.body[0] == segment:
-                    creatures.dead = True
-        screen.fill((0,0,0))
-        creatures.draw(screen)
+        collision(creatures, direction, food)
+        draw(creatures, food, screen, score, score_font)
         foods[0].color = assigned_color
-        food.draw(screen)
-        score_display = score_font.render("Score: "+str(score), antialias=True, color=(255,255,255))
-        screen.blit(score_display, (0,0))
         if creatures.dead == True:
             screen.blit(game_over_display, game_over_pos)
             pygame.display.update()
