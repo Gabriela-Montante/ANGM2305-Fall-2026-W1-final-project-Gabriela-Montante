@@ -8,10 +8,10 @@ GitHub Repo: <URL>
 
 ## Pick a Creature to live as and eat as much as you can!
 
-This is a game inspired by the classic Snake Game but instead of being stuck as a snake, you can be a snake, worm, or eel.
-The food is also changed based on the creature. A snake eats a gray mouse, a worm eats a green leaf, and an eel eats an orange fish. There's something for everyone!
-The user is allowed to choose their creature of choice before the game starts. After the game starts, the user will attempt to grow their creature as long as possible by eating the food that spawns.
-Eating food will provide them with a score. If the creature runs into itself or a wall, it will die and a Game Over text will show, along with the score. 
+### This is a game inspired by the classic Snake Game but instead of being stuck as a snake, you can be a snake, worm, or eel.
+### The food is also changed based on the creature. A snake eats a gray mouse, a worm eats a green leaf, and an eel eats an orange fish. There's something for everyone!
+### The user is allowed to choose their creature of choice before the game starts. After the game starts, the user will attempt to grow their creature as long as possible by eating the food that spawns.
+### Eating food will provide them with a score. If the creature runs into itself or a wall, it will die and a Game Over text will show, along with the score. 
 
 ## Files
 
