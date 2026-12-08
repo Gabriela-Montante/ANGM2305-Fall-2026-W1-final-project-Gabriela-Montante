@@ -1,10 +1,10 @@
 # SNAKE GAME
 
 ## Demo
-Demo Video: <URL>
+Demo Video: <https://youtu.be/OQIqo_qf5E8>
 
 ## GitHub Repository
-GitHub Repo: <URL>
+GitHub Repo: <https://github.com/Gabriela-Montante/ANGM2305-Fall-2026-W1-final-project-Gabriela-Montante.git>
 
 ## Pick a Creature to live as and eat as much as you can!
 
